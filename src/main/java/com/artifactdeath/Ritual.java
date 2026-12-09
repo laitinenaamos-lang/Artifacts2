@@ -366,8 +366,11 @@ final class Ritual extends BukkitRunnable {
             victim.setAbsorptionAmount(0.0);
             Player killer = creditId == null ? null : plugin.getServer().getPlayer(creditId);
             // damage(..., killer) keeps the kill credit for the other plugins (reputation, lives, ...)
-            if (killer != null && killer.isOnline() && !killer.equals(victim)) victim.damage(1000.0, killer);
-            else victim.damage(1000.0);
+                        org.bukkit.damage.DamageSource.Builder src = org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.GENERIC_KILL);
+            if (killer != null && killer.isOnline() && !killer.equals(victim)) {
+                src.withCausingEntity(killer).withDirectEntity(killer);
+            }
+            victim.damage(1000.0, src.build());
             if (!victim.isDead()) victim.setHealth(0.0);
         }
         plugin.rituals().remove(victimId);
